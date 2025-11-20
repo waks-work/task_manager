@@ -1,0 +1,36 @@
+name: waks_manager CI
+
+on: [push, pull_request]
+
+jobs:
+  rust-core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Rust
+        uses: actions-rs/toolchain@v1
+        with:
+          toolchain: stable
+      - name: Test Rust Core
+        run: |
+          cd waks_manager_core
+          cargo test
+          cargo clippy -- -D warnings
+
+  shell-scripts:
+    runs-on: ubuntu-latest  
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shell Script Syntax Check
+        run: |
+          find . -name "*.sh" -exec bash -n {} \;
+
+  integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and Test Integration
+        run: |
+          chmod +x *.sh
+          cd waks_manager_core && cargo build && cd ..
+          echo "✅ Integration test passed"

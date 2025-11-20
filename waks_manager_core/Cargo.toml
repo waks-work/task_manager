@@ -1,0 +1,12 @@
+[package]
+name = "waks_manager_core"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+rayon = "1.7"
+dirs = "6.0"
+anyhow = "1.0"
+reqwest = { version = "0.12", features = ["blocking", "rustls-tls"] }
+serde_json = "1.0"

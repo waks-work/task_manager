@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+
+THEME_DIR="$HOME/.config/walker/omarchy/themes"
+themes=$(ls "$THEME_DIR")
+choice=$(echo "$themes" | walker --dmenu -p "Select Theme:")
+
+if [ -z "$choice" ]; then exit 0; fi
+
+THEME_PATH="$THEME_DIR/$choice"
+WALLPAPER="$THEME_PATH/wallpaper.png"
+
+# Apply wallpaper if it exists
+if [ -f "$WALLPAPER" ]; then
+    ~/.local/scripts/system/change-wallpaper.sh "$WALLPAPER"
+else
+    echo "No wallpaper found in theme folder. Only colors applied."
+    # Optionally generate Pywal from a default image
+fi
+
+# Generate colors via Pywal (use wallpaper if available)
+if [ -f "$WALLPAPER" ]; then
+    wal -i "$WALLPAPER" -n -q
+fi
+
+# Update Hyprland + Waybar
+[ -x "$HOME/.config/hypr/scripts/update-hypr-colors.sh" ] && "$HOME/.config/hypr/scripts/update-hypr-colors.sh"
+
+# Update Qutebrowser theme
+[ -x "$HOME/.config/hypr/scripts/update-~/.local/scripts/waks_manager/qt-browser.sh-theme.sh" ] && "$HOME/.config/hypr/scripts/update-~/.local/scripts/waks_manager/qt-browser.sh-theme.sh"
+
+# Update terminals
+[ -x "$HOME/.local/scripts/utils/update-term-colors.sh" ] && "$HOME/.local/scripts/utils/update-term-colors.sh"
+
+notify-send "Omarchy Style" "Theme applied: $choice"
+echo "$(date +'%Y-%m-%d %H:%M:%S') - Theme applied: $choice" >> ~/.local/share/omarchy/history.log
+read -p "Press enter to continue..."

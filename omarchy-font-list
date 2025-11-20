@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+
+FONT_DIR="$HOME/.config/walker/omarchy/fonts"
+fonts=$(ls "$FONT_DIR" | grep -E '\.ttf|\.otf')
+choice=$(echo "$fonts" | walker --dmenu -p "Select Font:")
+
+if [ -z "$choice" ]; then exit 0; fi
+
+mkdir -p "$HOME/.local/share/fonts"
+cp "$FONT_DIR/$choice" "$HOME/.local/share/fonts/"
+fc-cache -fv
+
+notify-send "Omarchy Style" "Font applied: $choice"
+echo "$(date +'%Y-%m-%d %H:%M:%S') - Font applied: $choice" >> ~/.local/share/omarchy/history.log
+read -p "Press enter to continue..."

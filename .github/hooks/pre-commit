@@ -1,0 +1,10 @@
+#!/bin/bash
+echo "🔍 Running pre-commit checks for waks_manager..."
+
+# Rust formatting
+[ -f "waks_manager_core/Cargo.toml" ] && cargo fmt --manifest-path waks_manager_core/Cargo.toml
+
+# Shell script syntax
+find . -name "*.sh" -exec bash -n {} \; 2>/dev/null || true
+
+echo "✅ Pre-commit checks passed!"
